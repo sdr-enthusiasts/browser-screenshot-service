@@ -6,3 +6,22 @@ LICENSE
 source-stubs
 .pre-commit-config.yaml
 .envrc
+
+# Version control and forge metadata. sdre.yml checks out with
+# fetch-depth: 0, so .git is a full-history clone and is normally the bulk
+# of the build context. No Dockerfile in this repository reads it.
+.github
+
+# Nix dev shell, direnv and local tooling
+flake.nix
+flake.lock
+.dictionary.txt
+renovate.json
+
+# Documentation and licensing
+*.md
+*.MD
+
+# Screenshots committed from a pull request run. The Dockerfile takes only
+# requirements.txt and *.py, and these are the bulk of the context.
+pr10-output_*.png
