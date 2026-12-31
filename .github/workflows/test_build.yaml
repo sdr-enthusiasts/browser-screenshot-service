@@ -8,12 +8,32 @@ on:
 jobs:
   test_build:
     name: Test Image Build
-    uses: sdr-enthusiasts/common-github-workflows/.github/workflows/sdre.yml@662dadfa94ef654eefa453cdd224697b6282ab7a # main
+    uses: sdr-enthusiasts/common-github-workflows/.github/workflows/sdre.yml@4716b5d7beecb7ecbef17f2c238dae9b51ca32ac # main
     with:
       push_enabled: false
       ghcr_repo_owner: ${{ github.repository_owner }}
       ghcr_repo: ${{ github.repository }}
       docker_build_file: Dockerfile
+      build_ignore_paths: |
+        # Nix dev shell, direnv and local tooling
+        flake.lock
+        flake.nix
+        .envrc
+        .dictionary.txt
+        renovate.json
+        source-stubs/**
+        # Git and forge metadata. The workflow that starts the run is
+        # never ignored, so a change to this file still builds.
+        .gitignore
+        .github/workflows/lint.yaml
+        .github/workflows/update-flakes.yaml
+        # Documentation and licensing
+        **/*.md
+        **/*.MD
+        LICENSE
+        # Screenshots committed from a pull request run; .dockerignore keeps
+        # them out of the build context.
+        pr10-output_*.png
     secrets:
       ghcr_token: ${{ secrets.GITHUB_TOKEN }}
 
